@@ -1,0 +1,8 @@
+{
+  "name": "Remix jishan",
+  "description": "Graphics design studio, offset and digital printing press in Andarkilla, Chattogram — visiting cards, posters, logos, banners, books, and custom packaging.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
