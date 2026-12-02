@@ -226,7 +226,13 @@ export function HeroSection({ brandLogoSrc, onNavigate }: HeroSectionProps) {
                 ))}
               </div>
 
-              {/* Centerpiece Wordmark Logo Floating Crisp Above Portrait */}
+              {/* Subtle Studio Backlight Glow behind Cutout */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-6 top-14 bottom-12 z-10 rounded-full bg-[radial-gradient(circle_at_50%_42%,rgba(37,99,235,0.15),rgba(255,255,255,0.65)_48%,transparent_74%)] blur-xl"
+              />
+
+              {/* Centerpiece Wordmark Logo Floating Crisp Behind / Above Portrait */}
               <div className="relative z-10 mb-0 flex flex-col items-center text-center">
                 <BrandLogo
                   src={brandLogoSrc}
@@ -234,34 +240,34 @@ export function HeroSection({ brandLogoSrc, onNavigate }: HeroSectionProps) {
                 />
               </div>
 
-              {/* Sakibul Hasan Jisan HD Transparent PNG Cutout + Icy Mist Bottom Blend */}
-              <div className="relative z-20 -mt-1 flex w-full justify-center">
-                <picture className="block">
+              {/* Sakibul Hasan Jisan Zoomed HD Transparent PNG Cutout + Icy Mist Bottom Blend */}
+              <div className="relative z-20 -mt-3 flex w-full justify-center">
+                <picture className="block w-[335px] sm:w-[400px] lg:w-[450px]">
                   <source
-                    srcSet="/assets/aistudio/jisan_hero_cutout.webp"
+                    srcSet="/assets/aistudio/jisan_blazer_cutout.webp"
                     type="image/webp"
                   />
                   <img
-                    src="/assets/aistudio/jisan_hero_cutout.png"
+                    src="/assets/aistudio/jisan_blazer_cutout.png"
                     alt={`${OWNER_NAME} — ${OWNER_ROLE} at ${BUSINESS_NAME}`}
-                    width={960}
-                    height={1964}
+                    width={1010}
+                    height={1382}
                     fetchPriority="high"
                     decoding="async"
                     referrerPolicy="no-referrer"
-                    className="h-[500px] w-auto select-none object-contain contrast-[1.04] saturate-[1.02] drop-shadow-[0_20px_38px_rgba(11,17,26,0.16)] sm:h-[560px] lg:h-[600px]"
+                    className="h-auto w-full select-none object-contain contrast-[1.03] saturate-[1.03] drop-shadow-[0_22px_42px_rgba(11,17,26,0.22)]"
                   />
                 </picture>
 
                 {/* Signature Icy-White Bottom Mist Feathering */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#E2EAF2] via-[#EDF2F7]/85 to-transparent"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#E2EAF2] via-[#EDF2F7]/85 to-transparent"
                 />
               </div>
 
               {/* Clean Grounded Attribution Strip over Mist */}
-              <div className="relative z-30 -mt-12 mb-5 flex w-full max-w-[440px] flex-wrap items-center justify-between gap-3 rounded-xl border border-[#CBD5E1]/90 bg-white/90 px-4 py-3 shadow-sm backdrop-blur-sm">
+              <div className="relative z-30 -mt-14 mb-5 flex w-full max-w-[440px] flex-wrap items-center justify-between gap-3 rounded-xl border border-[#CBD5E1]/90 bg-white/95 px-4 py-3 shadow-sm backdrop-blur-sm">
                 <div>
                   <p className="text-xs font-bold text-[#0B111A]">
                     {OWNER_NAME} · {OWNER_NAME_BN}
