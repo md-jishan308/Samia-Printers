@@ -231,8 +231,16 @@ export function AdminPage({
 
   useEffect(() => {
     fetch('/api/admin/auth-state')
-      .then((res) => res.json())
-      .then((data: { setupRequired?: boolean; envPasscodeActive?: boolean }) => {
+      .then(async (res) => {
+        if (!res.ok) {
+          throw new Error('Failed to check admin auth state');
+        }
+        return (await res.json()) as {
+          setupRequired?: boolean;
+          envPasscodeActive?: boolean;
+        };
+      })
+      .then((data) => {
         setAuthState({
           loading: false,
           setupRequired: Boolean(data.setupRequired),
@@ -288,7 +296,16 @@ export function AdminPage({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ passcode: passcodeInput.trim() }),
       });
-      const data = (await res.json()) as { token?: string; error?: string };
+      const text = await res.text();
+      let data: { token?: string; error?: string } = {};
+      try {
+        data = text ? (JSON.parse(text) as { token?: string; error?: string }) : {};
+      } catch {
+        setAuthError(
+          `Admin API returned an unexpected response (${res.status}). Ensure Worker API and D1 are connected.`
+        );
+        return;
+      }
       if (!res.ok || !data.token) {
         setAuthError(data.error || 'Could not claim passcode.');
         return;
@@ -318,7 +335,16 @@ export function AdminPage({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ passcode: passcodeInput.trim() }),
       });
-      const data = (await res.json()) as { token?: string; error?: string };
+      const text = await res.text();
+      let data: { token?: string; error?: string } = {};
+      try {
+        data = text ? (JSON.parse(text) as { token?: string; error?: string }) : {};
+      } catch {
+        setAuthError(
+          `Admin API returned an unexpected response (${res.status}). Ensure Worker API and D1 are connected.`
+        );
+        return;
+      }
       if (!res.ok || !data.token) {
         setAuthError(data.error || 'Invalid owner passcode.');
         return;
